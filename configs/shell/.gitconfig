@@ -1,0 +1,46 @@
+[user]
+	name = Thibaut
+	email = thibaut@mairie.local
+
+[core]
+	pager = delta
+	editor = nano
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+	side-by-side = true
+	line-numbers = true
+	syntax-theme = base16
+	plus-style = syntax "#0a2a0a"
+	minus-style = syntax "#2a0a0a"
+	plus-emph-style = syntax "#0a3a0a"
+	minus-emph-style = syntax "#3a0a0a"
+	line-numbers-left-style = "#1a1f2e"
+	line-numbers-right-style = "#1a1f2e"
+	file-style = "#00e5ff" bold
+	hunk-header-style = "#00ff41" bold
+	file-decoration-style = "#1a1f2e" ul
+
+[merge]
+	conflictstyle = diff3
+
+[diff]
+	colorMoved = default
+
+[pull]
+	rebase = true
+
+[init]
+	defaultBranch = main
+
+[alias]
+	st = status
+	co = checkout
+	br = branch
+	ci = commit
+	lg = log --oneline --graph --all --decorate
+	last = log -1 HEAD --stat
+	unstage = reset HEAD --

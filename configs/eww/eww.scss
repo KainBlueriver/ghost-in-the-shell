@@ -1,0 +1,171 @@
+// ════════════════════════════════════════════════
+// EWW - Ghost in the Shell // Cyber HUD
+// ════════════════════════════════════════════════
+
+$bg:       rgba(10, 14, 20, 0.75);
+$bg-solid: #0a0e14;
+$bg-light: #1a1f2e;
+$fg:       #a8c0c8;
+$fg-dim:   #3d5466;
+$green:    #00ff41;
+$cyan:     #00e5ff;
+$purple:   #b967ff;
+$magenta:  #ff00ff;
+$red:      #ff003c;
+$yellow:   #ffd700;
+$teal:     #00ffc8;
+
+* {
+  all: unset;
+  font-family: "JetBrainsMono Nerd Font Mono", monospace;
+  font-size: 12px;
+}
+
+// ── HUD Container ────────────────────────────
+.hud-container {
+  background: $bg;
+  border: 1px solid rgba(0, 255, 65, 0.2);
+  border-radius: 4px;
+  padding: 16px;
+}
+
+// ── Clock ────────────────────────────────────
+.clock-box {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(0, 255, 65, 0.15);
+  margin-bottom: 12px;
+}
+
+.clock-label {
+  color: $green;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 4px;
+}
+
+.clock-time {
+  margin: 4px 0;
+}
+
+.clock-hour, .clock-min {
+  color: $cyan;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.clock-sec {
+  color: $fg-dim;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.clock-sep {
+  color: $green;
+  font-size: 32px;
+  font-weight: bold;
+  margin: 0 2px;
+}
+
+.clock-sep-dim {
+  color: $fg-dim;
+  font-size: 32px;
+  margin: 0 2px;
+}
+
+.clock-date {
+  color: $fg-dim;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+// ── System Monitor ───────────────────────────
+.sys-box {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(0, 255, 65, 0.15);
+  margin-bottom: 12px;
+}
+
+.sys-header, .net-header {
+  color: $green;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.sys-row {
+  margin: 4px 0;
+}
+
+.sys-icon {
+  color: $cyan;
+  font-size: 13px;
+  margin-right: 6px;
+  min-width: 20px;
+}
+
+.sys-label {
+  color: $fg;
+  font-size: 11px;
+  font-weight: bold;
+  min-width: 40px;
+}
+
+.sys-value {
+  color: $fg-dim;
+  font-size: 11px;
+}
+
+// ── Progress Bars ────────────────────────────
+progress {
+  margin: 2px 0 4px 0;
+  border-radius: 1px;
+  min-height: 3px;
+  background-color: $bg-light;
+}
+
+progress trough {
+  background-color: $bg-light;
+  border-radius: 1px;
+  min-height: 3px;
+}
+
+.bar-cpu progress {
+  background-color: $green;
+  border-radius: 1px;
+  min-height: 3px;
+}
+
+.bar-mem progress {
+  background-color: $purple;
+  border-radius: 1px;
+  min-height: 3px;
+}
+
+.bar-disk progress {
+  background-color: $cyan;
+  border-radius: 1px;
+  min-height: 3px;
+}
+
+// ── Network ──────────────────────────────────
+.net-box {
+  padding-top: 0;
+}
+
+.net-ssid {
+  color: $cyan;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.net-ip {
+  color: $fg-dim;
+  font-size: 11px;
+}
+
+.net-uptime {
+  color: $fg-dim;
+  font-size: 11px;
+}

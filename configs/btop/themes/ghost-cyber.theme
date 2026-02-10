@@ -1,0 +1,90 @@
+# Ghost in the Shell // Cyber Theme for btop
+
+# Colors should be in 6 or 2 character hexadecimal or single color name
+
+# Main background
+theme[main_bg]="#0a0e14"
+
+# Main text color
+theme[main_fg]="#a8c0c8"
+
+# Title color for boxes
+theme[title]="#00e5ff"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#00ff41"
+
+# Background color of selected items
+theme[selected_bg]="#1a1f2e"
+
+# Foreground color of selected items
+theme[selected_fg]="#00ff41"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="#3d5466"
+
+# Color of text appearing on top of graphs
+theme[graph_text]="#a8c0c8"
+
+# Misc colors for processes box including mini cpu graphs, details memory graph andடIOPS
+theme[proc_misc]="#00e5ff"
+
+# CPU box outline color
+theme[cpu_box]="#1a1f2e"
+
+# Memory/disks box outline color
+theme[mem_box]="#1a1f2e"
+
+# Net box outline color
+theme[net_box]="#1a1f2e"
+
+# Processes box outline color
+theme[proc_box]="#1a1f2e"
+
+# Box divider line and target graphs color
+theme[div_line]="#1a1f2e"
+
+# Temperature graph colors (low to high)
+theme[temp_start]="#00ff41"
+theme[temp_mid]="#ffd700"
+theme[temp_end]="#ff003c"
+
+# CPU graph colors (low to high)
+theme[cpu_start]="#00ff41"
+theme[cpu_mid]="#00e5ff"
+theme[cpu_end]="#ff003c"
+
+# Mem/Disk free meter
+theme[free_start]="#00ff41"
+theme[free_mid]="#00e5ff"
+theme[free_end]="#b967ff"
+
+# Mem/Disk cached meter
+theme[cached_start]="#00e5ff"
+theme[cached_mid]="#b967ff"
+theme[cached_end]="#ff00ff"
+
+# Mem/Disk available meter
+theme[available_start]="#00ffc8"
+theme[available_mid]="#00e5ff"
+theme[available_end]="#b967ff"
+
+# Mem/Disk used meter
+theme[used_start]="#00ff41"
+theme[used_mid]="#ffd700"
+theme[used_end]="#ff003c"
+
+# Download graph colors
+theme[download_start]="#00e5ff"
+theme[download_mid]="#0088ff"
+theme[download_end]="#b967ff"
+
+# Upload graph colors
+theme[upload_start]="#00ff41"
+theme[upload_mid]="#00ffc8"
+theme[upload_end]="#00e5ff"
+
+# Process box color gradient for threads, mem and cpu usage
+theme[process_start]="#00ff41"
+theme[process_mid]="#00e5ff"
+theme[process_end]="#b967ff"

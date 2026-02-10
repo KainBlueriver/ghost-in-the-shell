@@ -1,0 +1,103 @@
+;; ════════════════════════════════════════════════
+;; EWW - Ghost in the Shell // Cyber HUD
+;; ════════════════════════════════════════════════
+
+;; ── Polling variables ───────────────────────────
+(defpoll time-hour :interval "1s" "date '+%H'")
+(defpoll time-min  :interval "1s" "date '+%M'")
+(defpoll time-sec  :interval "1s" "date '+%S'")
+(defpoll date-full :interval "60s" "date '+%Y.%m.%d'")
+(defpoll day-name  :interval "60s" "date '+%A' | tr '[:lower:]' '[:upper:]'")
+
+(defpoll cpu-usage  :interval "2s" :initial "0" "top -bn1 | grep 'Cpu(s)' | awk '{print int($2)}'")
+(defpoll mem-usage  :interval "2s" :initial "0" "free | awk '/Mem:/ {printf \"%.0f\", $3/$2*100}'")
+(defpoll mem-used   :interval "2s" "free -h | awk '/Mem:/ {print $3}'")
+(defpoll mem-total  :interval "2s" "free -h | awk '/Mem:/ {print $2}'")
+(defpoll disk-usage :interval "30s" :initial "0" "df / | awk 'NR==2 {gsub(/%/,\"\"); print $5}'")
+(defpoll disk-used  :interval "30s" "df -h / | awk 'NR==2 {print $3}'")
+(defpoll disk-total :interval "30s" "df -h / | awk 'NR==2 {print $2}'")
+
+(defpoll bat-level  :interval "10s" "cat /sys/class/power_supply/BAT0/capacity 2>/dev/null || echo 'N/A'")
+(defpoll bat-status :interval "10s" "cat /sys/class/power_supply/BAT0/status 2>/dev/null || echo 'N/A'")
+
+(defpoll net-name   :interval "5s" "nmcli -t -f active,ssid dev wifi | grep '^yes' | cut -d: -f2 || echo 'OFFLINE'")
+(defpoll local-ip   :interval "10s" "hostname -I | awk '{print $1}'")
+
+(defpoll uptime-val :interval "30s" "uptime -p | sed 's/up //'")
+
+;; ── Clock Widget ────────────────────────────────
+(defwidget cyber-clock []
+  (box :class "clock-box" :orientation "v" :space-evenly false
+    (label :class "clock-label" :text "攻殻機動隊")
+    (box :class "clock-time" :orientation "h" :space-evenly false :halign "center"
+      (label :class "clock-hour" :text time-hour)
+      (label :class "clock-sep" :text ":")
+      (label :class "clock-min" :text time-min)
+      (label :class "clock-sep-dim" :text ":")
+      (label :class "clock-sec" :text time-sec))
+    (label :class "clock-date" :text "${day-name} // ${date-full}")))
+
+;; ── System Monitor Widget ───────────────────────
+(defwidget sys-monitor []
+  (box :class "sys-box" :orientation "v" :space-evenly false
+    (label :class "sys-header" :text "// SYSTEM STATUS" :halign "start")
+
+    ;; CPU
+    (box :class "sys-row" :orientation "v" :space-evenly false
+      (box :orientation "h" :space-evenly false
+        (label :class "sys-icon" :text " ")
+        (label :class "sys-label" :text "CPU")
+        (label :class "sys-value" :text "${cpu-usage}%" :halign "end" :hexpand true))
+      (progress :class "bar-cpu" :value cpu-usage))
+
+    ;; Memory
+    (box :class "sys-row" :orientation "v" :space-evenly false
+      (box :orientation "h" :space-evenly false
+        (label :class "sys-icon" :text " ")
+        (label :class "sys-label" :text "MEM")
+        (label :class "sys-value" :text "${mem-used}/${mem-total}" :halign "end" :hexpand true))
+      (progress :class "bar-mem" :value mem-usage))
+
+    ;; Disk
+    (box :class "sys-row" :orientation "v" :space-evenly false
+      (box :orientation "h" :space-evenly false
+        (label :class "sys-icon" :text " ")
+        (label :class "sys-label" :text "DISK")
+        (label :class "sys-value" :text "${disk-used}/${disk-total}" :halign "end" :hexpand true))
+      (progress :class "bar-disk" :value disk-usage))
+
+    ;; Battery
+    (box :class "sys-row" :orientation "h" :space-evenly false
+      (label :class "sys-icon" :text " ")
+      (label :class "sys-label" :text "BAT")
+      (label :class "sys-value" :text "${bat-level}% [${bat-status}]" :halign "end" :hexpand true))))
+
+;; ── Network Widget ──────────────────────────────
+(defwidget net-info []
+  (box :class "net-box" :orientation "v" :space-evenly false
+    (label :class "net-header" :text "// NETWORK" :halign "start")
+    (box :orientation "h" :space-evenly false
+      (label :class "sys-icon" :text " ")
+      (label :class "net-ssid" :text net-name))
+    (box :orientation "h" :space-evenly false
+      (label :class "sys-icon" :text " ")
+      (label :class "net-ip" :text local-ip))
+    (box :orientation "h" :space-evenly false
+      (label :class "sys-icon" :text " ")
+      (label :class "net-uptime" :text uptime-val))))
+
+;; ── Main HUD window ────────────────────────────
+(defwindow hud
+  :monitor 0
+  :geometry (geometry
+    :x "16px"
+    :y "50px"
+    :width "260px"
+    :anchor "top right")
+  :stacking "bg"
+  :exclusive false
+  :focusable false
+  (box :class "hud-container" :orientation "v" :space-evenly false
+    (cyber-clock)
+    (sys-monitor)
+    (net-info)))

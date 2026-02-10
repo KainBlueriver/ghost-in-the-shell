@@ -1,0 +1,83 @@
+# ============================================================
+# STARSHIP - Ghost in the Shell // Cyber Theme
+# ============================================================
+
+# GLOBAL
+add_newline = false
+command_timeout = 1000
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$cmd_duration\
+$line_break\
+$character
+"""
+
+# ============================================================
+# DIRECTORY
+# ============================================================
+[directory]
+format = "[ $path](bold #00e5ff) "
+truncation_length = 3
+truncate_to_repo = true
+home_symbol = "~"
+
+# ============================================================
+# GIT
+# ============================================================
+[git_branch]
+symbol = " "
+format = "[$symbol$branch](#b967ff) "
+
+[git_status]
+format = "([$all_status$ahead_behind](#ff003c)) "
+conflicted = "!! "
+modified   = "+ "
+staged     = "* "
+untracked  = "? "
+ahead      = ">> "
+behind     = "<< "
+diverged   = "><  "
+
+# ============================================================
+# COMMAND DURATION
+# ============================================================
+[cmd_duration]
+min_time = 1000
+format = "[$duration](#ffd700) "
+
+# ============================================================
+# LANGUAGES & TOOLS
+# ============================================================
+[nodejs]
+symbol = " "
+format = "[$symbol$version](#00ff41) "
+detect_extensions = ["js", "ts", "json"]
+
+[python]
+symbol = " "
+format = "[$symbol$version ($virtualenv)](#00e5ff) "
+detect_extensions = ["py"]
+detect_files = ["pyproject.toml", "requirements.txt"]
+
+[rust]
+symbol = " "
+format = "[$symbol$version](#ff003c) "
+
+[docker_context]
+symbol = " "
+format = "[$symbol$context](#0088ff) "
+
+[kubernetes]
+symbol = "K8S "
+format = "[$symbol$context](#00ffc8) "
+disabled = false
+
+# ============================================================
+# CHARACTER (PROMPT)
+# ============================================================
+[character]
+success_symbol = "[>](bold #00ff41)"
+error_symbol   = "[>](bold #ff003c)"

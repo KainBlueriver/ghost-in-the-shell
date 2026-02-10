@@ -1,0 +1,23 @@
+[playback]
+backend = "pulseaudio"
+
+[theme]
+background = "black"
+primary = "#a8c0c8"
+secondary = "#3d5466"
+title = "#00e5ff"
+playing = "#00ff41"
+playing_selected = "#00ff41"
+playing_bg = "#0a0e14"
+highlight = "#00ff41"
+highlight_bg = "#1a1f2e"
+highlight_inactive_bg = "#0a0e14"
+error = "#ff003c"
+error_bg = "#0a0e14"
+statusbar = "#0a0e14"
+statusbar_progress = "#00ff41"
+statusbar_progress_bg = "#1a1f2e"
+statusbar_bg = "#00ff41"
+cmdline = "#a8c0c8"
+cmdline_bg = "#0a0e14"
+search_match = "#ffd700"

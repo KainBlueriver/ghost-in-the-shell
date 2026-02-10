@@ -1,0 +1,60 @@
+# Ghost in the Shell // Cyber - GRUB Theme
+
+title-text: ""
+desktop-color: "#0a0e14"
+message-font: "JetBrains Mono Regular 14"
+message-color: "#a8c0c8"
+message-bg-color: "#0a0e14"
+terminal-font: "JetBrains Mono Regular 14"
+
+# Boot menu
++ boot_menu {
+    left = 30%
+    top = 30%
+    width = 40%
+    height = 45%
+    item_font = "JetBrains Mono Regular 16"
+    item_color = "#a8c0c8"
+    selected_item_color = "#00ff41"
+    item_height = 36
+    item_padding = 12
+    item_spacing = 4
+    selected_item_pixmap_style = "select_*.png"
+    icon_width = 0
+    icon_height = 0
+    scrollbar = false
+}
+
+# Title label
++ label {
+    left = 30%
+    top = 15%
+    width = 40%
+    align = "center"
+    id = "__timeout__"
+    text = "GHOST IN THE SHELL // BOOT SEQUENCE - %d"
+    color = "#00e5ff"
+    font = "JetBrains Mono Regular 14"
+}
+
+# Header
++ label {
+    left = 30%
+    top = 10%
+    width = 40%
+    align = "center"
+    text = "攻殻機動隊 // SECTION 9 SYSTEM LOADER"
+    color = "#00ff41"
+    font = "JetBrains Mono Bold 16"
+}
+
+# Footer
++ label {
+    left = 30%
+    top = 80%
+    width = 40%
+    align = "center"
+    text = "[ NEURAL INTERFACE READY ]"
+    color = "#b967ff"
+    font = "JetBrains Mono Regular 12"
+}

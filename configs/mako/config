@@ -1,0 +1,30 @@
+# ════════════════════════════════════════════════
+# MAKO - Ghost in the Shell // Cyber Theme
+# ════════════════════════════════════════════════
+
+font=JetBrainsMono Nerd Font Mono 11
+background-color=#0a0e14ee
+text-color=#a8c0c8
+border-color=#00ff41
+border-size=1
+border-radius=2
+padding=12
+margin=8
+width=360
+height=120
+max-visible=3
+default-timeout=5000
+layer=overlay
+anchor=top-right
+icon-path=/usr/share/icons/Papirus-Dark
+
+[urgency=low]
+border-color=#3d5466
+
+[urgency=normal]
+border-color=#00ff41
+
+[urgency=critical]
+border-color=#ff003c
+text-color=#ff003c
+default-timeout=0

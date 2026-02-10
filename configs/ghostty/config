@@ -1,0 +1,51 @@
+### ============================================================
+### FONT
+### ============================================================
+font-family = JetBrainsMono Nerd Font Mono
+font-size = 13
+font-feature = liga, calt
+
+### ============================================================
+### CURSOR
+### ============================================================
+cursor-style = block
+cursor-color = #00ff41
+
+### ============================================================
+### WINDOW
+### ============================================================
+window-padding-x = 14
+window-padding-y = 12
+window-decoration = auto
+
+### ============================================================
+### GHOST IN THE SHELL // CYBER THEME
+### ============================================================
+background = #0a0e14
+foreground = #a8c0c8
+
+selection-background = #1a3a2a
+selection-foreground = #00ff41
+
+### ============================================================
+### PALETTE (Cyber)
+### ============================================================
+# Normal
+palette = 0=#0a0e14
+palette = 1=#ff003c
+palette = 2=#00ff41
+palette = 3=#ffd700
+palette = 4=#0088ff
+palette = 5=#b967ff
+palette = 6=#00e5ff
+palette = 7=#a8c0c8
+
+# Bright
+palette = 8=#3d5466
+palette = 9=#ff2255
+palette = 10=#00ff41
+palette = 11=#ffee00
+palette = 12=#00aaff
+palette = 13=#ff00ff
+palette = 14=#00ffc8
+palette = 15=#d0e8f0

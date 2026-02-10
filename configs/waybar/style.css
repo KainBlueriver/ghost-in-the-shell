@@ -1,0 +1,287 @@
+/* ════════════════════════════════════════════════
+   WAYBAR - Ghost in the Shell // Cyber Theme
+   ════════════════════════════════════════════════ */
+
+@define-color bg        #0a0e14;
+@define-color bg-dark   #060a0f;
+@define-color bg-light  #1a1f2e;
+@define-color fg        #a8c0c8;
+@define-color fg-dim    #3d5466;
+@define-color green     #00ff41;
+@define-color cyan      #00e5ff;
+@define-color magenta   #ff00ff;
+@define-color purple    #b967ff;
+@define-color red       #ff003c;
+@define-color yellow    #ffd700;
+@define-color blue      #0088ff;
+@define-color teal      #00ffc8;
+
+* {
+    font-family: "JetBrainsMono Nerd Font Mono", "JetBrains Mono", monospace;
+    font-size: 12px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @fg;
+}
+
+window#waybar > box {
+    background: alpha(@bg, 0.82);
+    border-radius: 2px;
+    border-top: 1px solid alpha(@green, 0.25);
+    border-bottom: 1px solid alpha(@green, 0.08);
+    animation: border-glow 4s ease-in-out infinite alternate;
+}
+
+/* ── Modules communs ────────────────────────── */
+
+#custom-ghost,
+#workspaces,
+#window,
+#clock,
+#cpu,
+#memory,
+#battery,
+#network,
+#pulseaudio,
+#backlight,
+#mpris,
+#tray,
+#custom-power {
+    padding: 0 10px;
+    margin: 3px 1px;
+    border-radius: 2px;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+/* ── Ghost icon ────────────────────────────── */
+
+#custom-ghost {
+    color: @green;
+    font-size: 15px;
+    padding: 0 8px 0 12px;
+    text-shadow: 0 0 8px @green;
+    animation: neon-pulse 3s ease-in-out infinite alternate;
+}
+
+/* ── Workspaces ─────────────────────────────── */
+
+#workspaces button {
+    color: @fg-dim;
+    padding: 0 6px;
+    margin: 3px 1px;
+    border-radius: 2px;
+    background: transparent;
+    font-size: 11px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+    background: alpha(@green, 0.12);
+    color: @green;
+}
+
+#workspaces button.active {
+    background: alpha(@green, 0.18);
+    color: @green;
+    font-weight: bold;
+    border-bottom: 2px solid @green;
+    animation: active-glow 2s ease-in-out infinite alternate;
+}
+
+#workspaces button.urgent {
+    background: alpha(@red, 0.18);
+    color: @red;
+    border-bottom: 2px solid @red;
+}
+
+/* ── Window title ───────────────────────────── */
+
+#window {
+    color: @fg-dim;
+    font-style: italic;
+    font-size: 11px;
+}
+
+/* ── Clock ──────────────────────────────────── */
+
+#clock {
+    color: @cyan;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* ── CPU ────────────────────────────────────── */
+
+#cpu {
+    color: @green;
+}
+
+/* ── Memory ─────────────────────────────────── */
+
+#memory {
+    color: @purple;
+}
+
+/* ── Battery ────────────────────────────────── */
+
+#battery {
+    color: @teal;
+}
+
+#battery.warning {
+    color: @yellow;
+}
+
+#battery.critical {
+    color: @red;
+    animation: cyber-blink 0.8s infinite;
+}
+
+#battery.charging {
+    color: @green;
+}
+
+@keyframes cyber-blink {
+    from { color: #ff003c; }
+    to { color: #3d5466; }
+}
+
+/* ── Network ────────────────────────────────── */
+
+#network {
+    color: @cyan;
+}
+
+#network.disconnected {
+    color: @red;
+}
+
+/* ── Audio ──────────────────────────────────── */
+
+#pulseaudio {
+    color: @yellow;
+}
+
+#pulseaudio.muted {
+    color: @fg-dim;
+}
+
+/* ── Tray ───────────────────────────────────── */
+
+#tray {
+    margin-right: 4px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+/* ── Power button ───────────────────────────── */
+
+#custom-power {
+    color: @red;
+    padding: 0 10px;
+    margin-right: 6px;
+}
+
+#custom-power:hover {
+    background: alpha(@red, 0.15);
+    border-radius: 2px;
+}
+
+/* ── MPRIS (media player) ──────────────────── */
+
+#mpris {
+    color: @purple;
+    font-size: 11px;
+    font-style: italic;
+    border-left: 1px solid alpha(@purple, 0.2);
+    padding-left: 12px;
+}
+
+#mpris.paused {
+    color: @fg-dim;
+}
+
+#mpris.playing {
+    animation: media-glow 2.5s ease-in-out infinite alternate;
+}
+
+/* ── Backlight ─────────────────────────────── */
+
+#backlight {
+    color: @yellow;
+}
+
+/* ── Hover glow on modules ───────────────────── */
+
+#cpu:hover,
+#memory:hover,
+#battery:hover,
+#network:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#clock:hover {
+    background: alpha(@green, 0.06);
+}
+
+#mpris:hover {
+    background: alpha(@purple, 0.08);
+}
+
+/* ── Separator style ─────────────────────────── */
+
+#custom-ghost {
+    border-right: 1px solid alpha(@green, 0.15);
+}
+
+/* ── Tooltip ────────────────────────────────── */
+
+tooltip {
+    background: @bg-dark;
+    border: 1px solid alpha(@green, 0.3);
+    border-radius: 2px;
+    padding: 8px;
+}
+
+tooltip label {
+    color: @fg;
+}
+
+/* ════════════════════════════════════════════════
+   CYBER ANIMATIONS
+   ════════════════════════════════════════════════ */
+
+/* Neon pulse on ghost icon */
+@keyframes neon-pulse {
+    from { color: #00ff41; }
+    to { color: #00e5ff; }
+}
+
+/* Bar border breathing glow */
+@keyframes border-glow {
+    from { border-top-color: #00ff41; }
+    to { border-top-color: #00e5ff; }
+}
+
+/* Active workspace pulse */
+@keyframes active-glow {
+    from { background-color: rgba(0, 255, 65, 0.18); }
+    to { background-color: rgba(0, 255, 65, 0.32); }
+}
+
+/* Media playing glow */
+@keyframes media-glow {
+    from { color: #b967ff; }
+    to { color: #00e5ff; }
+}
